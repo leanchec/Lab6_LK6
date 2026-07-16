@@ -1,0 +1,18 @@
+config HELLO
+    default m
+    tristate "Hello module"
+    help
+        This module prints the following message when loaded: 'hello',
+        as well as the following when removed: 'goodbye'.
+        This module was created for educational purposes, as part
+        of the Linux Kernel Development Workshop organized by LKCAMP.
+        The default configuration is 'm': the module will be compiled
+        and it will be available to be loaded in execution time.
+
+config LKCAMP_CAESAR
+    default m
+    tristate "LKCamp caesar module"
+    help
+        Provides a caesar module, to apply caeser cipher.
+        The default configuration is 'm': the module will be compiled
+        and it will be available to be loaded in execution time.
