@@ -9,12 +9,6 @@
 static dev_t lkcamp_dev; // Holds the major and minor number for our driver
 static struct cdev lkcamp_cdev; // Char device. Holds fops and device number
 
-// Possible states for the driver
-enum driver_state {
-    STATUS_OFF = 0,
-    STATUS_ON  = 1,
-};
-
 static int rot = 0;
 //max string size is 38, 2 spaces are reserved for \n and \0
 static char encrypted[40] = "nothing here\n\0";
@@ -30,7 +24,7 @@ static ssize_t lkcamp_write(struct file *file, const char __user *buf,
                 size_t size, loff_t *ppos)
 {
     char value[40] = "";
-    if(size>40){
+    if(size>40 || size<1){
         return -EFAULT;
     }
 
